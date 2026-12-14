@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پرامپت‌یار معلم | بانک جامع پرامپت‌های تخصصی هوش مصنوعی ویژه معلمان</title>
+    
+    <!-- فونت فارسی وزیرمتن از Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تنظیمات پایه فونت و اسکرول‌بار */
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+        }
+        
+        /* اسکرول‌بار سفارشی و زیبا */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.55);
+        }
+
+        /* انیمیشن نرم برای مودال‌ها و کارت‌ها */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: fadeInScale 0.22s ease-out forwards;
+        }
+
+        /* مخفی کردن اسکرول‌بار افقی در نوار دسته‌بندی موبایل */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- نوار ناوبری بالای صفحه (Navbar) -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+                <!-- لوگو و عنوان -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-lg sm:text-xl font-extrabold bg-gradient-to-l from-indigo-600 to-teal-600 dark:from-indigo-400 dark:to-teal-400 bg-clip-text text-transparent block leading-tight">پرامپت‌یار معلم</span>
+                        <span class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">دستیار هوشمند مهندسی پرامپت آموزشی</span>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های ابزار هدر -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="openGuideModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/50 border border-amber-200/80 dark:border-amber-800/60 transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <span class="hidden md:inline">راهنمای پرامپت‌نویسی</span>
+                        <span class="md:hidden">راهنما</span>
+                    </button>
+
+                    <button onclick="openCustomModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-gradient-to-l from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 shadow-md shadow-indigo-500/20 transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span class="hidden sm:inline">افزودن پرامپت شخصی</span>
+                        <span class="sm:hidden">جدید</span>
+                    </button>
+
+                    <!-- دکمه تغییر تم روز و شب -->
+                    <button id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغییر تم" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                        <svg id="sunIcon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                        <svg id="moonIcon" class="w-5 h-5 block dark:hidden text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- بخش هدر اصلی (Hero Section) -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-900 to-teal-900 text-white py-12 sm:py-16">
+        <!-- تزئینات پس‌زمینه -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-teal-400 blur-3xl"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-indigo-400 blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-teal-200 text-xs sm:text-sm font-medium mb-5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>ویژه معلمان و مدرسان</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-4 leading-tight">
+                بانک جامع پرامپت‌های تخصصی <span class="text-transparent bg-clip-text bg-gradient-to-l from-teal-300 to-amber-300">هوش مصنوعی</span> برای معلمان
+            </h1>
+
+            <p class="text-indigo-100/90 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+                با پرامپت‌های مهندسی‌شده و قابل شخصی‌سازی، در چند ثانیه طرح درس ۵E، آزمون استاندارد بلوم، کاربرگ تمرینی، بازی کلاسی و اقدام‌پژوهی حرفه‌ای بسازید.
+            </p>
+
+            <!-- نوار جستجوی آنی -->
+            <div class="max-w-2xl mx-auto relative mb-10">
+                <div class="relative flex items-center">
+                    <svg class="w-5 h-5 text-slate-400 absolute right-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="جستجو در عنوان، موضوع، برچسب یا متن پرامپت (مثلاً: بلوم، طرح درس، اولیا، بازی)..."
+                           class="w-full pr-12 pl-12 py-4 rounded-2xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-2xl shadow-indigo-950/40 focus:outline-none focus:ring-4 focus:ring-teal-400/40 text-sm sm:text-base transition">
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="پاک کردن جستجو">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- آمار سریع -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                    <div id="statTotal" class="text-2xl sm:text-3xl font-extrabold text-white">21</div>
+                    <div class="text-xs text-indigo-200 mt-0.5">پرامپت تخصصی</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-teal-300">7</div>
+                    <div class="text-xs text-indigo-200 mt-0.5">دسته‌بندی آموزشی</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                    <div id="statFavs" class="text-2xl sm:text-3xl font-extrabold text-amber-300">0</div>
+                    <div class="text-xs text-indigo-200 mt-0.5">علاقه‌مندی‌های من</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4">
+                    <div id="statCopies" class="text-2xl sm:text-3xl font-extrabold text-emerald-300">0</div>
+                    <div class="text-xs text-indigo-200 mt-0.5">تعداد کپی‌شده</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- بدنه اصلی محتوا -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- نوار فیلتر دسته‌بندی‌ها -->
+        <section class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold text-slate-600 dark:text-slate-300 flex items-center gap-2">
+                    <svg class="w-4 h-4 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                    </svg>
+                    دسته‌بندی‌های تخصصی
+                </h2>
+                <span id="resultsCount" class="text-xs font-medium text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <div id="categoryFilters" class="flex flex-wrap gap-2">
+                <!-- دکمه‌های دسته‌بندی توسط جاوااسکریپت رندر می‌شوند -->
+            </div>
+        </section>
+
+        <!-- نوار ابزار ثانویه: فیلتر مقطع و علاقه‌مندی‌ها -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm mb-8">
+            <div class="flex items-center flex-wrap gap-2">
+                <span class="text-xs font-bold text-slate-500 dark:text-slate-400 ml-1">مقطع تحصیلی:</span>
+                <div id="gradeFilters" class="flex flex-wrap gap-1.5">
+                    <!-- فیلترهای مقطع توسط JS ساخته می‌شوند -->
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-auto">
+                <button id="favOnlyBtn" onclick="toggleFavFilter()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-amber-400">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                    </svg>
+                    <span>علاقه‌مندی‌های من</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- شبکه کارت‌های پرامپت -->
+        <section id="promptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- کارت‌ها توسط جاوااسکریپت رندر می‌شوند -->
+        </section>
+
+        <!-- حالت خالی (وقتی نتیجه‌ای پیدا نشود) -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-500">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2">پرامپتی با این مشخصات یافت نشد!</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">فیلترها یا عبارت جستجو را تغییر دهید یا پرامپت جدیدی به مجموعه خود اضافه کنید.</p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition">
+                نمایش همه پرامپت‌ها
+            </button>
+        </div>
+    </main>
+
+    <!-- فوتر و معرفی سازنده -->
+    <footer class="mt-16 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-right max-w-xl">
+                    <div class="flex items-center justify-center md:justify-start gap-2.5 mb-2">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-teal-500 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <span class="text-lg font-extrabold text-slate-800 dark:text-white">پرامپت‌یار معلم</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        سامانه هوشمند پرامپت‌یار معلم — گامی در جهت ارتقای سواد هوش مصنوعی و توانمندسازی معلمان در عصر فناوری آموزشی
+                    </p>
+                </div>
+
+                <!-- کارت معرفی سازنده -->
+                <div class="bg-gradient-to-l from-indigo-50 to-teal-50 dark:from-indigo-950/60 dark:to-teal-950/50 border border-indigo-200/70 dark:border-indigo-800/50 rounded-2xl px-6 py-4 text-center md:text-right shadow-sm">
+                    
+                    <div class="text-sm sm:text-base text-slate-700 dark:text-slate-200">
+                        طراحی و توسعه: <strong class="font-extrabold text-indigo-700 dark:text-indigo-300">امیرپارسا شمشیرگران</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- مودال ۱: کارگاه شخصی‌سازی پرامپت (Prompt Studio Modal) -->
+    <!-- ===================================================================== -->
+    <div id="studioModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="animate-modal bg-white dark:bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+            <!-- هدر مودال -->
+            <div class="flex items-start justify-between gap-4 p-5 sm:p-6 bg-gradient-to-l from-indigo-600 to-teal-600 text-white">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="studioCategory" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm"></span>
+                        <span id="studioGrade" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-400/25 text-amber-100"></span>
+                    </div>
+                    <h3 id="studioTitle" class="text-lg sm:text-xl font-extrabold"></h3>
+                </div>
+                <button onclick="closeModal('studioModal')" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition shrink-0" aria-label="بستن">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- بدنه مودال -->
+            <div class="p-5 sm:p-6 max-h-[75vh] overflow-y-auto space-y-6">
+                <!-- بخش ورودی متغیرها -->
+                <div id="studioInputsSection">
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-extrabold">۱</span>
+                            مشخصات کلاس و درس خود را وارد کنید:
+                        </h4>
+                        <button onclick="clearStudioInputs()" class="text-xs font-semibold text-slate-500 hover:text-rose-500 dark:text-slate-400 transition">
+                            پاک کردن فیلدها
+                        </button>
+                    </div>
+                    <div id="studioVariablesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- فیلدهای متغیر توسط JS تولید می‌شوند -->
+                    </div>
+                </div>
+
+                <!-- بخش پیش‌نمایش زنده -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-teal-100 dark:bg-teal-900/60 text-teal-600 dark:text-teal-400 flex items-center justify-center text-xs font-extrabold">۲</span>
+                            پیش‌نمایش زنده پرامپت نهایی:
+                        </h4>
+                        <span class="text-[11px] text-slate-400">تغییرات به صورت آنی اعمال می‌شوند</span>
+                    </div>
+                    <div id="studioLivePreview" class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm leading-8 whitespace-pre-wrap text-slate-700 dark:text-slate-200 font-normal">
+                    </div>
+                </div>
+
+                <!-- باکس نکته طلایی -->
+                <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-amber-800 dark:text-amber-300 mb-1">نکته طلایی برای معلم:</div>
+                        <p id="studioTip" class="text-xs sm:text-sm text-amber-900/85 dark:text-amber-200/90 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فوتر دکمه‌های اکشن مودال -->
+            <div class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <button onclick="downloadStudioPrompt()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    دانلود فایل متنی (.txt)
+                </button>
+
+                <button onclick="copyStudioPrompt()" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-l from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 shadow-lg shadow-indigo-500/25 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    کپی پرامپت نهایی
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- مودال ۲: افزودن پرامپت شخصی (Custom Prompt Modal) -->
+    <!-- ===================================================================== -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="animate-modal bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+            <div class="flex items-center justify-between p-5 bg-gradient-to-l from-indigo-600 to-teal-600 text-white">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    افزودن پرامپت شخصی به بانک معلم
+                </h3>
+                <button onclick="closeModal('customModal')" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="customPromptForm" onsubmit="saveCustomPrompt(event)" class="p-5 sm:p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">عنوان پرامپت *</label>
+                    <input id="cpTitle" type="text" required placeholder="مثلاً: طراحی مسابقه کلاسی برای درس ریاضی"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">دسته‌بندی *</label>
+                        <select id="cpCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="lesson-plan">طرح درس و برنامه‌ریزی</option>
+                            <option value="assessment">طراحی آزمون و ارزشیابی</option>
+                            <option value="creative">تدریس خلاق و بازی‌وارسازی</option>
+                            <option value="differentiated">یادگیری تمایزیافته و نیازهای ویژه</option>
+                            <option value="content">تولید محتوا و کاربرگ</option>
+                            <option value="management">مدیریت کلاس و ارتباط با اولیا</option>
+                            <option value="research">پژوهش و اقدام‌پژوهی</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">مقطع تحصیلی *</label>
+                        <select id="cpGrade" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="همه مقاطع">همه مقاطع</option>
+                            <option value="ابتدایی">ابتدایی</option>
+                            <option value="متوسطه اول">متوسطه اول</option>
+                            <option value="متوسطه دوم">متوسطه دوم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">توضیح کوتاه کاربرد آموزشی *</label>
+                    <input id="cpDesc" type="text" required placeholder="توضیح مختصر درباره هدف و خروجی این پرامپت"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">متن پرامپت *</label>
+                    <p class="text-[11px] text-teal-600 dark:text-teal-400 mb-1.5">
+                        راهنما: متغیرها را داخل دو آکولاد مثل <code class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950 font-mono">{{نام درس}}</code> و <code class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950 font-mono">{{پایه تحصیلی}}</code> بنویسید تا خودکار تبدیل به فرم شوند.
+                    </p>
+                    <textarea id="cpText" rows="5" required placeholder="به عنوان یک معلم متخصص، برای درس {{نام درس}} در پایه {{پایه تحصیلی}} ..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">نکته راهنما برای معلم (اختیاری)</label>
+                    <input id="cpTip" type="text" placeholder="مثلاً: پس از دریافت خروجی می‌توانید از هوش مصنوعی بخواهید سطح سوالات را ساده‌تر کند."
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeModal('customModal')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">انصراف</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 shadow-md transition">ذخیره پرامپت</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- مودال ۳: راهنمای پرامپت‌نویسی معلمی (5-Step Guide Modal) -->
+    <!-- ===================================================================== -->
+    <div id="guideModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+        <div class="animate-modal bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden my-auto">
+            <div class="flex items-center justify-between p-5 bg-gradient-to-l from-amber-500 to-orange-500 text-white">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    فرمول ۵ مرحله‌ای پرامپت‌نویسی حرفه‌ای برای معلمان
+                </h3>
+                <button onclick="closeModal('guideModal')" class="p-1.5 rounded-xl bg-white/20 hover:bg-white/30 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto text-sm leading-relaxed">
+                <p class="text-slate-600 dark:text-slate-300">
+                    برای دریافت خروجی‌های دقیق، علمی و متناسب با کلاس درس از هوش مصنوعی (مانند ChatGPT، Gemini یا Claude)، کافی است این ۵ رکن را در پرامپت خود رعایت کنید:
+                </p>
+
+                <div class="space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50">
+                        <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">۱. تعیین نقش (Role)</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">به هوش مصنوعی بگویید چه شخصیتی بگیرد. مثلاً: «به عنوان یک متخصص طراحی آموزشی و معلم باسابقه علوم تجربی...»</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-teal-50 dark:bg-teal-950/40 border border-teal-100 dark:border-teal-900/50">
+                        <div class="font-bold text-teal-700 dark:text-teal-300 mb-1">۲. زمینه و پایه تحصیلی (Context)</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">سن دانش‌آموزان، پایه تحصیلی، سطح علمی کلاس و امکانات موجود را دقیق مشخص کنید.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-100 dark:border-amber-900/50">
+                        <div class="font-bold text-amber-700 dark:text-amber-300 mb-1">۳. وظیفه دقیق و گام‌به‌گام (Task)</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">به جای درخواست‌های کلی، دقیقاً مشخص کنید چه می‌خواهید (مثلاً: ۵ سوال مفهومی، طرح درس ۴۵ دقیقه‌ای با الگوی ۵E).</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50">
+                        <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">۴. قالب خروجی (Output Format)</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">مشخص کنید خروجی به شکل جدول، فهرست شماره‌دار، روبریک ۴ سطحی یا متن آماده چاپ باشد.</p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-100 dark:border-rose-900/50">
+                        <div class="font-bold text-rose-700 dark:text-rose-300 mb-1">۵. محدودیت‌ها و لحن (Constraints)</div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">تعیین کنید از چه چیزهایی پرهیز شود (مثلاً: بدون اصطلاحات پیچیده، منطبق بر کتاب درسی ایران، لحن صمیمی و انگیزشی).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-slate-800 text-left">
+                <button onclick="closeModal('guideModal')" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">متوجه شدم</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- اعلان Toast شناور -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /* =====================================================================
+           داده‌های پایه: دسته‌بندی‌ها و ۲۱ پرامپت تخصصی و مهندسی‌شده برای معلمان
+           ===================================================================== */
+        const CATEGORIES = [
+            { id: 'all', name: 'همه پرامپت‌ها', icon: '✨' },
+            { id: 'lesson-plan', name: 'طرح درس و برنامه‌ریزی', icon: '📋' },
+            { id: 'assessment', name: 'طراحی آزمون و ارزشیابی', icon: '📝' },
+            { id: 'creative', name: 'تدریس خلاق و بازی‌وارسازی', icon: '🎮' },
+            { id: 'differentiated', name: 'یادگیری تمایزیافته و نیازهای ویژه', icon: '🧩' },
+            { id: 'content', name: 'تولید محتوا و کاربرگ', icon: '📄' },
+            { id: 'management', name: 'مدیریت کلاس و ارتباط با اولیا', icon: '🤝' },
+            { id: 'research', name: 'پژوهش و اقدام‌پژوهی', icon: '🔬' }
+        ];
+
+        const GRADES = ['همه مقاطع', 'ابتدایی', 'متوسطه اول', 'متوسطه دوم'];
+
+        const DEFAULT_PROMPTS = [
+            // --- دسته ۱: طرح درس و برنامه‌ریزی ---
+            {
+                id: 'p1',
+                category: 'lesson-plan',
+                grade: 'همه مقاطع',
+                title: 'طراحی طرح درس روزانه بر اساس الگوی ۵E',
+                description: 'تدوین طرح درس کامل، زمان‌بندی‌شده و دانش‌آموزمحور در ۵ مرحله استاندارد (درگیرسازی تا ارزشیابی).',
+                tags: ['طرح درس ملی', 'الگوی 5E', 'تدریس فعال'],
+                prompt: `به عنوان یک متخصص طراحی آموزشی و معلم حرفه‌ای، یک طرح درس روزانه کامل و اجرایی برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» با موضوع «{{موضوع درس}}» برای مدت زمان «{{مدت زمان کلاس}}» طراحی کن.
+
+ساختار خروجی باید دقیقاً بر اساس الگوی ۵E و شامل زمان‌بندی دقیق هر مرحله باشد:
+۱. درگیرسازی (Engage): یک پرسش چالشی، داستان کوتاه یا فعالیت آغازین برای جلب توجه و سنجش دانش قبلی.
+۲. کاوشگری (Explore): یک فعالیت گروهی یا مسئله عملی که دانش‌آموزان خودشان مفهوم را کشف کنند.
+۳. توصیف و تبیین (Explain): راهنمای جمع‌بندی معلم و تعریف دقیق مفاهیم کلیدی با زبان ساده.
+۴. بسط و گسترش (Elaborate): پیوند دادن مفهوم درس به زندگی روزمره و یک تمرین کاربردی جدید.
+۵. ارزشیابی (Evaluate): ۲ روش ارزشیابی تکوینی سریع برای اطمینان از یادگیری در پایان کلاس.
+
+خروجی را در قالب یک جدول منظم و آماده استفاده در کلاس ارائه بده.`,
+                tip: 'اگر امکانات خاصی در کلاس دارید (مثل دیتاپروژکتور یا تخته هوشمند)، می‌توانید در انتهای پرامپت اضافه کنید تا در مرحله کاوشگری لحاظ شود.'
+            },
+            {
+                id: 'p2',
+                category: 'lesson-plan',
+                grade: 'همه مقاطع',
+                title: 'تدوین اهداف آموزشی در حیطه‌های سه‌گانه بلوم',
+                description: 'استخراج اهداف دقیق شناختی، عاطفی و روانی-حرکتی با افعال رفتاری قابل اندازه‌گیری.',
+                tags: ['طبقه‌بندی بلوم', 'اهداف رفتاری', 'برنامه‌ریزی'],
+                prompt: `به عنوان کارشناس برنامه‌ریزی درسی، برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» و مبحث «{{موضوع درس}}»، اهداف آموزشی دقیق و قابل سنجش را در هر سه حیطه یادگیری تدوین کن:
+
+۱. حیطه شناختی (بر اساس سطوح شش‌گانه بلوم: به یادآوری، درک و فهم، کاربرد، تحلیل، ارزیابی و خلق) — برای هر سطح حداقل یک هدف دقیق با فعل رفتاری استاندارد بنویس.
+۲. حیطه عاطفی (نگرش، علاقه‌مندی، مسئولیت‌پذیری و ارزش‌گذاری مرتبط با درس) — ۳ هدف مشخص.
+۳. حیطه روانی-حرکتی (مهارت‌های عملی، آزمایشگاهی، ترسیمی یا اجرایی) — ۲ هدف مشخص.
+
+در پایان، یک چک‌لیست کوتاه برای سنجش تحقق این اهداف توسط معلم ارائه بده.`,
+                tip: 'این اهداف برای درج در برگه طرح درس ملی و همچنین طراحی سوالات آزمون پایان فصل بسیار کاربردی هستند.'
+            },
+            {
+                id: 'p3',
+                category: 'lesson-plan',
+                grade: 'متوسطه اول',
+                title: 'بودجه‌بندی و برنامه‌ریزی هوشمند ترمی/ماهانه',
+                description: 'تقسیم‌بندی منطقی سرفصل‌ها همراه با جلسات مرور، رفع اشکال و ارزشیابی تکوینی.',
+                tags: ['بودجه‌بندی', 'تقویم آموزشی', 'مدیریت زمان'],
+                prompt: `به عنوان یک مدیر آموزشی و برنامه‌ریز درسی، یک جدول بودجه‌بندی هوشمند و واقع‌بینانه برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» برای تعداد «{{تعداد جلسات}}» جلسه تنظیم کن.
+
+سرفصل‌ها و مباحث مورد نظر:
+{{سرفصل‌ها}}
+
+الزامات برنامه‌ریزی:
+- مباحث دشوارتر زمان بیشتری دریافت کنند.
+- پس از هر ۳ تا ۴ جلسه آموزش، یک جلسه یا نیم‌جلسه برای مرور، رفع اشکال و ارزشیابی تکوینی در نظر گرفته شود.
+- برای هر جلسه: شماره جلسه، عنوان مبحث، هدف کلیدی، و تکلیف پیشنهادی در یک جدول مرتب آورده شود.`,
+                tip: 'می‌توانید تاریخ تعطیلات رسمی یا امتحانات میان‌ترم را هم در بخش سرفصل‌ها ذکر کنید تا برنامه کاملاً دقیق شود.'
+            },
+
+            // --- دسته ۲: طراحی آزمون و ارزشیابی ---
+            {
+                id: 'p4',
+                category: 'assessment',
+                grade: 'همه مقاطع',
+                title: 'طراحی آزمون استاندارد چندسطحی بلوم با بارم‌بندی',
+                description: 'تولید برگه آزمون استاندارد در سطوح مختلف شناختی همراه با بارم دقیق و کلید پاسخنامه تشریحی.',
+                tags: ['آزمون‌سازی', 'بارم‌بندی', 'کلید پاسخ'],
+                prompt: `به عنوان متخصص سنجش و ارزشیابی تحصیلی، یک آزمون استاندارد و متوازن برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» از محدوده «{{محدوده درس}}» با نمره کل «{{نمره کل}}» طراحی کن.
+
+نوع سوالات درخواستی: {{نوع سوالات}}
+
+الزامات طراحی آزمون:
+۱. سوالات باید به صورت متعادل سطوح مختلف حیطه شناختی بلوم (۳۰٪ دانش و درک، ۴۰٪ کاربرد، ۳۰٪ تحلیل و ارزیابی) را پوشش دهند.
+۲. جلوی هر سوال، بارم دقیق و سطح بلوم آن در پرانتز درج شود (مجموع بارم‌ها دقیقاً برابر نمره کل باشد).
+۳. نگارش سوالات کاملاً شفاف، بدون ابهام و منطبق بر ادبیات کتاب درسی باشد.
+۴. در انتهای آزمون، «کلید پاسخنامه تشریحی و راهنمای تصحیح» را به صورت جداگانه ارائه بده.`,
+                tip: 'پس از دریافت سوالات، می‌توانید از هوش مصنوعی بخواهید نسخه دوم (فرم ب) با همان سطح دشواری ولی سوالات متفاوت تولید کند.'
+            },
+            {
+                id: 'p5',
+                category: 'assessment',
+                grade: 'همه مقاطع',
+                title: 'طراحی روبریک (مقیاس درجه‌بندی) ارزیابی پروژه و ارائه',
+                description: 'ساخت جدول ارزیابی شفاف در ۴ سطح عملکردی برای نمره‌دهی عادلانه به فعالیت‌های عملی.',
+                tags: ['روبریک', 'ارزشیابی توصیفی', 'پروژه کلاسی'],
+                prompt: `به عنوان متخصص ارزشیابی عملکردی، یک روبریک (مقیاس درجه‌بندی تحلیلی) دقیق و شفاف برای ارزیابی پروژه/فعالیت با موضوع «{{موضوع پروژه}}» در پایه «{{پایه تحصیلی}}» طراحی کن.
+
+معیارهای مهم مدنظر معلم: {{معیارهای مهم}}
+
+ساختار خروجی:
+یک جدول با ۵ ستون ایجاد کن:
+ستون ۱: معیار ارزیابی (حداقل ۵ معیار دقیق)
+ستون ۲: عالی (نمره کامل)
+ستون ۳: خوب
+ستون ۴: قابل قبول
+ستون ۵: نیازمند تلاش بیشتر
+
+در هر خانه جدول، توصیف کاملاً ملموس و قابل مشاهده از عملکرد دانش‌آموز بنویس تا هم معلم در نمره‌دهی عادلانه عمل کند و هم دانش‌آموز قبل از شروع کار بداند چه انتظاری از او می‌رود.`,
+                tip: 'بهتر است این روبریک را پیش از شروع پروژه در اختیار دانش‌آموزان قرار دهید تا کیفیت کارهایشان به شکل چشمگیری افزایش یابد.'
+            },
+            {
+                id: 'p6',
+                category: 'assessment',
+                grade: 'متوسطه دوم',
+                title: 'طراحی سوالات مفهومی و موقعیت‌محور (شبه‌پیزا و تیمز)',
+                description: 'تبدیل مطالب کتاب درسی به سوالات سنجش تفکر انتقادی، حل مسئله و کاربرد در دنیای واقعی.',
+                tags: ['سوال مفهومی', 'پیزا و تیمز', 'تفکر انتقادی'],
+                prompt: `به عنوان طراح سوالات المپیاد و آزمون‌های بین‌المللی (مانند PISA و TIMSS)، برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» بر اساس موضوع یا متن زیر:
+«{{موضوع یا متن درس}}»
+
+۵ سوال کاملاً مفهومی، موقعیت‌محور و غیرحفظی طراحی کن که توانایی استدلال، تحلیل و حل مسئله دانش‌آموزان را بسنجد.
+
+قوانین طراحی:
+- هر سوال با یک سناریوی کوتاه از دنیای واقعی شروع شود.
+- پاسخ سوال مستقیماً با حفظ کردن متن کتاب به دست نیاید، بلکه نیازمند درک عمیق مفهوم باشد.
+- برای هر سوال، پاسخ تحلیلی کامل و «نکته آموزشی نهفته در سوال» را بیان کن.`,
+                tip: 'این سوالات برای بحث‌های کلاسی، سوالات امتیازی پایان آزمون و آماده‌سازی دانش‌آموزان برای آزمون‌های ورودی عالی هستند.'
+            },
+
+            // --- دسته ۳: تدریس خلاق و بازی‌وارسازی ---
+            {
+                id: 'p7',
+                category: 'creative',
+                grade: 'ابتدایی',
+                title: 'طراحی سناریوی بازی‌وارسازی (Gamification) کلاسی',
+                description: 'تبدیل مفاهیم خشک درسی به یک مسابقه و بازی گروهی هیجان‌انگیز با قوانین ساده و امتیازدهی.',
+                tags: ['بازی‌وارسازی', 'یادگیری شاد', 'کار گروهی'],
+                prompt: `به عنوان طراح بازی‌های آموزشی (Educational Game Designer)، یک سناریوی بازی‌وارسازی جذاب و قابل اجرا در کلاس برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» با موضوع «{{موضوع درس}}» برای کلاسی با «{{تعداد دانش‌آموزان}}» دانش‌آموز طراحی کن.
+
+خروجی باید شامل موارد زیر باشد:
+۱. نام جذاب و داستان/تم بازی (مثلاً ماموریت فضایی، گنج‌یابی یا کارآگاهان علم).
+۲. وسایل مورد نیاز (فقط وسایل ساده و در دسترس کلاس مثل تخته، کاغذ و ماژیک).
+۳. قوانین ساده، شفاف و نحوه گروه‌بندی دانش‌آموزان.
+۴. سیستم امتیازدهی، مراحل چالش (حداقل ۳ مرحله) و پاداش غیرمادی (نشان افتخار، لقب و...).
+۵. زمان‌بندی اجرا در ۱۵ تا ۲۰ دقیقه و نحوه جمع‌بندی آموزشی توسط معلم.`,
+                tip: 'در کلاس‌های پرجمعیت، می‌توانید از هوش مصنوعی بخواهید نقش‌های مشخصی (مثل سرگروه، زمان‌سنج، سخنگو) برای هر عضو گروه تعریف کند.'
+            },
+            {
+                id: 'p8',
+                category: 'creative',
+                grade: 'همه مقاطع',
+                title: 'خلق قیاس‌ها و استعاره‌های ملموس برای مفاهیم دشوار',
+                description: 'ساده‌سازی مفاهیم انتزاعی با استفاده از مثال‌های روزمره و دنیای علایق دانش‌آموزان.',
+                tags: ['تفهیم عمیق', 'استعاره آموزشی', 'ساده‌سازی'],
+                prompt: `به عنوان یک معلم خلاق و داستان‌سرا، برای تفهیم عمیق مفهوم دشوار «{{مفهوم دشوار}}» به دانش‌آموزان پایه «{{پایه تحصیلی}}» که به «{{علایق دانش‌آموزان}}» علاقه دارند:
+
+۱. سه قیاس یا استعاره خلاقانه و کاملاً ملموس از زندگی روزمره یا دنیای علایق آن‌ها طراحی کن.
+۲. برای هر قیاس توضیح بده کدام بخش از مثال دقیقاً معادل کدام بخش از مفهوم علمی است.
+۳. محدودیت هر قیاس را هم بنویس (تا دانش‌آموز دچار بدفهمی علمی نشود).
+۴. یک داستان کوتاه ۵ خطی برای شروع تدریس این مفهوم بنویس.`,
+                tip: 'اگر مثال‌های ارائه‌شده را به صورت گفت‌وگو در کلاس مطرح کنید و از دانش‌آموزان بخواهید مثال مشابهی بسازند، یادگیری تثبیت می‌شود.'
+            },
+            {
+                id: 'p9',
+                category: 'creative',
+                grade: 'ابتدایی',
+                title: 'طراحی آزمایش علمی ساده یا داستان تعاملی کلاسی',
+                description: 'خلق فعالیت‌های عملی کم‌هزینه، ایمن و شگفت‌انگیز یا قصه‌های مشارکتی برای درگیر کردن کلاس.',
+                tags: ['آزمایش ساده', 'داستان تعاملی', 'خلاقیت'],
+                prompt: `به عنوان مربی خلاقیت و آموزش پژوهش‌محور، برای موضوع «{{موضوع درس}}» در پایه «{{پایه تحصیلی}}» با توجه به امکانات موجود: «{{امکانات در دسترس}}»
+
+دو پیشنهاد اجرایی و جذاب ارائه بده:
+پیشنهاد اول: یک آزمایش علمی یا فعالیت عملی ساده، ۱۰۰٪ ایمن و کم‌هزینه شامل: وسایل لازم، مراحل گام‌به‌گام، سوال پیش‌بینی قبل از انجام، و توضیح علمی نتیجه به زبان ساده.
+پیشنهاد دوم: یک داستان تعاملی کوتاه که در ۳ نقطه آن، داستان متوقف می‌شود و دانش‌آموزان باید با استفاده از دانش درس، تصمیم بگیرند یا معما را حل کنند تا داستان ادامه یابد.`,
+                tip: 'حتماً قبل از اجرای آزمایش در کلاس، یک بار مراحل آن را بررسی کنید و از دانش‌آموزان بخواهید ابتدا نتیجه را حدس بزنند.'
+            },
+
+            // --- دسته ۴: یادگیری تمایزیافته و نیازهای ویژه ---
+            {
+                id: 'p10',
+                category: 'differentiated',
+                grade: 'همه مقاطع',
+                title: 'تنظیم محتوا و تمرین در سه سطح (تقویتی، استاندارد، چالشی)',
+                description: 'شخصی‌سازی آموزش یک مبحث برای پاسخ به تفاوت‌های فردی دانش‌آموزان در یک کلاس.',
+                tags: ['یادگیری تمایزیافته', 'تفاوت‌های فردی', 'تیزهوشان'],
+                prompt: `به عنوان متخصص آموزش تمایزیافته (Differentiated Instruction)، محتوا و تمرین‌های درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» با موضوع «{{موضوع درس}}» را در سه سطح متمایز طراحی کن:
+
+۱. سطح اول (حمایتی/تقویتی): توضیح بسیار ساده، گام‌به‌گام با مثال حل‌شده و ۳ تمرین پایه با راهنمایی (داربست آموزشی) برای دانش‌آموزانی که نیاز به حمایت بیشتر دارند.
+۲. سطح دوم (استاندارد): خلاصه کلیدی درس و ۳ تمرین استاندارد منطبق بر اهداف کتاب درسی.
+۳. سطح سوم (چالشی/پیشرفته): ۲ مسئله ترکیبی، خلاقانه و عمیق برای دانش‌آموزان پیشرو و مستعد تا انگیزه و چالش فکری آن‌ها حفظ شود.
+
+لحن هر سه سطح باید محترمانه، انگیزشی و بدون برچسب‌زنی باشد.`,
+                tip: 'به جای نام‌گذاری «ضعیف و قوی»، از نام‌های انگیزشی مثل «مسیر سبز، مسیر آبی و مسیر طلایی» برای برگه‌های تمرین استفاده کنید.'
+            },
+            {
+                id: 'p11',
+                category: 'differentiated',
+                grade: 'ابتدایی',
+                title: 'طراحی راهکار آموزشی برای دانش‌آموزان با نیازهای ویژه',
+                description: 'راهکارهای عملی و سازگار برای حمایت از دانش‌آموزان با کم‌توجهی (ADHD)، اختلال یادگیری یا اضطراب.',
+                tags: ['نیازهای ویژه', 'ADHD', 'اضطراب امتحان'],
+                prompt: `به عنوان روانشناس تربیتی و متخصص آموزش فراگیر، برای حمایت از دانش‌آموز پایه «{{پایه تحصیلی}}» در درس «{{نام درس}}» که با چالش «{{چالش دانش‌آموز}}» روبروست، یک برنامه حمایتی عملی برای معلم ارائه بده:
+
+۱. ۵ راهکار فوری و کاربردی در محیط کلاس (نحوه نشستن، نحوه ارائه دستورالعمل، مدیریت زمان).
+۲. ۳ روش سازگار کردن تکالیف و آزمون‌ها بدون کاهش استانداردهای اصلی یادگیری.
+۳. ۲ جمله انگیزشی و حمایتی برای افزایش اعتمادبه‌نفس دانش‌آموز.
+۴. یک توصیه کوتاه برای هماهنگی سازنده با خانواده دانش‌آموز.
+
+توصیه‌ها باید کاملاً عملی، همدلانه و قابل اجرا در مدارس عادی باشند.`,
+                tip: 'همیشه نقاط قوت دانش‌آموز را در کنار چالش او به هوش مصنوعی بگویید تا راهکارها دقیق‌تر و شخصی‌تر شوند.'
+            },
+            {
+                id: 'p12',
+                category: 'differentiated',
+                grade: 'متوسطه اول',
+                title: 'طراحی فعالیت‌های کلاسی بر اساس هوش‌های چندگانه گاردنر',
+                description: 'تولید ۵ فعالیت متنوع دیداری، شنیداری، جنبشی، منطقی و میان‌فردی برای یک موضوع درسی.',
+                tags: ['هوش‌های چندگانه', 'گاردنر', 'تنوع آموزشی'],
+                prompt: `به عنوان متخصص روانشناسی یادگیری، برای تدریس و تثبیت موضوع «{{موضوع درس}}» در پایه «{{پایه تحصیلی}}»، ۵ فعالیت کوتاه و متنوع بر اساس نظریه هوش‌های چندگانه هوارد گاردنر طراحی کن:
+
+۱. هوش دیداری-فضایی (طراحی پوستر، نمودار، رنگ‌آمیزی مفهومی)
+۲. هوش کلامی-شنیداری (مناظره کوتاه، پادکست کلاسی، شعر یا قصه)
+۳. هوش بدنی-جنبشی (نمایش، پانتومیم، ساخت ماکت یا حرکت در کلاس)
+۴. هوش منطقی-ریاضی (کشف الگو، دسته‌بندی، حل معما)
+۵. هوش میان‌فردی (مصاحبه دوتایی، تدریس همتا به همتا)
+
+برای هر فعالیت، زمان لازم (۵ تا ۱۰ دقیقه) و نحوه اجرا را به طور خلاصه بنویس.`,
+                tip: 'می‌توانید این ۵ فعالیت را به عنوان «منوی انتخابی تکلیف» به دانش‌آموزان بدهید تا هر کس متناسب با علاقه خود یکی را انتخاب کند.'
+            },
+
+            // --- دسته ۵: تولید محتوا و کاربرگ ---
+            {
+                id: 'p13',
+                category: 'content',
+                grade: 'ابتدایی',
+                title: 'طراحی کاربرگ تمرینی جذاب و ساختاریافته',
+                description: 'ساخت محتوای کامل کاربرگ آماده چاپ از سوالات ساده به پیچیده همراه با سوال امتیازی.',
+                tags: ['کاربرگ', 'تمرین کلاسی', 'تولید محتوا'],
+                prompt: `به عنوان طراح محتوای آموزشی، متن کامل یک کاربرگ تمرینی جذاب و آماده چاپ برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» با موضوع «{{موضوع درس}}» طراحی کن.
+
+ساختار کاربرگ:
+- عنوان جذاب و جای نام و تاریخ در بالا.
+- بخش ۱ (گرم کردن): ۲ سوال ساده (جاخالی یا درست/نادرست) برای ایجاد اعتمادبه‌نفس.
+- بخش ۲ (تمرین اصلی): ۳ سوال متنوع (وصل‌کردنی، کوتاه‌پاسخ و کاربردی).
+- بخش ۳ (چالش ستاره‌دار ⭐): ۱ سوال خلاقانه و امتیازی برای دانش‌آموزانی که زودتر تمام می‌کنند.
+- بخش پایانی (خودارزیابی): یک جمله کوتاه که دانش‌آموز با انتخاب شکلک (😊 😐 😕) میزان یادگیری خود را مشخص کند.`,
+                tip: 'متن تولیدشده را می‌توانید مستقیماً در Word یا Canva کپی کرده و با چند آیکون زیبا به صورت PDF چاپ کنید.'
+            },
+            {
+                id: 'p14',
+                category: 'content',
+                grade: 'متوسطه اول',
+                title: 'سناریونویسی اسلاید به اسلاید پاورپوینت آموزشی',
+                description: 'طراحی ساختار ارائه حرفه‌ای شامل تیتر، متن کوتاه هر اسلاید، پیشنهاد تصویر و متن بیان معلم.',
+                tags: ['پاورپوینت', 'ارائه آموزشی', 'محتوای دیجیتال'],
+                prompt: `به عنوان متخصص طراحی ارائه‌های آموزشی (Presentation Designer)، سناریوی کامل یک پاورپوینت آموزشی برای موضوع «{{موضوع ارائه}}» در پایه «{{پایه تحصیلی}}» در دقیقاً «{{تعداد اسلاید}}» اسلاید بنویس.
+
+برای هر اسلاید به صورت مجزا موارد زیر را مشخص کن:
+- شماره و تیتر جذاب اسلاید
+- متن روی اسلاید (بسیار کوتاه، کلیدی و حداکثر ۳ تا ۴ بولت‌پوینت — بدون پاراگراف طولانی)
+- پیشنهاد تصویر، نمودار یا آیکون مناسب برای اسلاید
+- متن بیان معلم (Speaker Notes): آنچه معلم باید هنگام نمایش این اسلاید توضیح دهد یا از کلاس بپرسد.
+
+اسلاید اول شامل عنوان و قلاب جذاب، و اسلاید آخر شامل جمع‌بندی و یک پرسش پایانی باشد.`,
+                tip: 'از اصل «کمتر، بیشتر است» پیروی کنید؛ اسلایدهای خلوت با تصاویر مرتبط، تمرکز دانش‌آموزان را چند برابر می‌کنند.'
+            },
+            {
+                id: 'p15',
+                category: 'content',
+                grade: 'متوسطه دوم',
+                title: 'ساخت نقشه مفهومی متنی و فلش‌کارت مرور شب امتحان',
+                description: 'تولید خلاصه درختی (Mind Map) و ۱۰ فلش‌کارت پرسش و پاسخ برای مرور سریع و موثر.',
+                tags: ['نقشه مفهومی', 'فلش‌کارت', 'مرور سریع'],
+                prompt: `به عنوان متخصص تکنیک‌های یادگیری و حافظه، برای درس «{{نام درس}}» در پایه «{{پایه تحصیلی}}» با موضوع «{{موضوع درس}}» دو ابزار مرور سریع بساز:
+
+بخش اول — نقشه مفهومی درختی (Text Mind Map):
+مفاهیم اصلی، زیرشاخه‌ها و ارتباط بین آن‌ها را با استفاده از خطوط درختی و بولت‌پوینت‌های تودرتو به شکل کاملاً بصری و منظم خلاصه کن.
+
+بخش دوم — ۱۰ فلش‌کارت مرور سریع:
+در قالب یک جدول ۲ ستونه (ستون روی کارت: پرسش کوتاه یا کلیدواژه / ستون پشت کارت: پاسخ دقیق، مختصر و نکته‌دار) طراحی کن.`,
+                tip: 'این محتوا را می‌توانید در کانال کلاسی (شاد یا ایتا) برای مرور شب امتحان دانش‌آموزان منتشر کنید.'
+            },
+
+            // --- دسته ۶: مدیریت کلاس و ارتباط با اولیا ---
+            {
+                id: 'p16',
+                category: 'management',
+                grade: 'همه مقاطع',
+                title: 'نگارش پیام محترمانه و سازنده به والدین (تکنیک ساندویچی)',
+                description: 'تنظیم پیام حرفه‌ای و همدلانه برای گزارش وضعیت تحصیلی یا رفتاری همراه با راهکار مشترک.',
+                tags: ['ارتباط با اولیا', 'تکنیک ساندویچی', 'گزارش‌دهی'],
+                prompt: `به عنوان یک معلم باتجربه و مسلط به ارتباط موثر با خانواده، یک پیام حرفه‌ای، محترمانه و سازنده برای والدین دانش‌آموز با مشخصات زیر بنویس:
+
+- وضعیت کلی دانش‌آموز: {{وضعیت دانش‌آموز}}
+- نقطه قوت اصلی او: {{نقطه قوت}}
+- موضوع نیازمند بهبود: {{نیاز به بهبود}}
+- لحن مورد نظر: {{لحن پیام}}
+
+ساختار پیام باید بر اساس «تکنیک ساندویچی» باشد:
+۱. شروع با سلام صمیمانه و بیان واقعی نقطه قوت دانش‌آموز.
+۲. مطرح کردن موضوع نیازمند بهبود بدون قضاوت یا سرزنش (با تمرکز بر رفتار/عملکرد، نه شخصیت).
+۳. پیشنهاد ۲ راهکار مشترک برای همکاری خانه و مدرسه و پایان پیام با ابراز امیدواری و اعتماد به توانمندی دانش‌آموز.`,
+                tip: 'قبل از ارسال پیام، نام کوچک دانش‌آموز را اضافه کنید تا والدین حس توجه شخصی و صمیمیت بیشتری دریافت کنند.'
+            },
+            {
+                id: 'p17',
+                category: 'management',
+                grade: 'متوسطه اول',
+                title: 'مشاور مدیریت کلاس برای حل چالش‌های رفتاری و بی‌انگیزگی',
+                description: 'دریافت راهکارهای تربیتی، غیرتنبیهی و عملی برای مدیریت چالش‌های روزمره کلاس درس.',
+                tags: ['مدیریت کلاس', 'انگیزه‌بخشی', 'حل تعارض'],
+                prompt: `به عنوان مشاور تخصصی مدیریت کلاس و روانشناسی نوجوان/کودک، چالش زیر را در کلاس پایه «{{پایه تحصیلی}}» تحلیل کن:
+«{{توصیف چالش کلاسی}}»
+
+پاسخ خود را در ۴ بخش کاربردی ارائه بده:
+۱. ریشه‌یابی احتمالی این رفتار یا بی‌انگیزگی از دیدگاه روانشناسی تربیتی.
+۲. واکنش فوری و آرام معلم در لحظه وقوع اتفاق (بدون تنش و تنبیه مخرب).
+۳. ۳ راهکار پیشگیرانه و بلندمدت برای افزایش مشارکت و ایجاد جو مثبت در کلاس.
+۴. نمونه یک گفت‌وگوی کوتاه و موثر (۲ دقیقه‌ای) که معلم می‌تواند پس از کلاس به صورت خصوصی با دانش‌آموز داشته باشد.`,
+                tip: 'هرچه جزئیات چالش (مثل زمان وقوع یا واکنش بقیه دانش‌آموزان) دقیق‌تر باشد، راهکارهای پیشنهادی بسیار کاربردی‌تر خواهند بود.'
+            },
+            {
+                id: 'p18',
+                category: 'management',
+                grade: 'ابتدایی',
+                title: 'تولید بازخوردهای توصیفی و انگیزشی برای کارنامه و دفتر',
+                description: 'نگارش جملات دقیق، صمیمی و رشدگرا (Growth Mindset) برای کارنامه توصیفی و حاشیه دفتر تکالیف.',
+                tags: ['بازخورد توصیفی', 'کارنامه', 'ذهنیت رشد'],
+                prompt: `به عنوان متخصص ارزشیابی کیفی-توصیفی، برای دانش‌آموزی در درس «{{نام درس}}» با سطح عملکرد «{{سطح عملکرد}}» و ویژگی مثبت «{{ویژگی مثبت دانش‌آموز}}»:
+
+۵ نمونه بازخورد توصیفی متفاوت و باکیفیت بنویس:
+- ۳ بازخورد کوتاه و بسیار انگیزشی (۱ تا ۲ خط) مناسب نوشتن در دفتر تکالیف یا برگه امتحان.
+- ۲ بازخورد کامل‌تر (۳ تا ۴ خط) مناسب درج در کارنامه توصیفی پایان ترم.
+
+همه بازخوردها باید بر پایه «ذهنیت رشد» (تحسین تلاش و پیشرفت به جای هوش ذاتی) باشند و در پایان هر بازخورد، یک گام کوچک و مشخص برای پیشرفت بعدی پیشنهاد شود.`,
+                tip: 'داشتن مجموعه‌ای از این بازخوردها در پایان ترم، سرعت و کیفیت تکمیل کارنامه‌های توصیفی را به شکل فوق‌العاده‌ای بالا می‌برد.'
+            },
+
+            // --- دسته ۷: پژوهش و اقدام‌پژوهی ---
+            {
+                id: 'p19',
+                category: 'research',
+                grade: 'همه مقاطع',
+                title: 'طراحی چارچوب کامل اقدام‌پژوهی (Action Research) معلمی',
+                description: 'تدوین گام‌به‌گام ساختار استاندارد اقدام‌پژوهی آموزش و پرورش از بیان مسئله تا اعتبارسنجی.',
+                tags: ['اقدام‌پژوهی', 'پژوهش معلمی', 'جشنواره معلم پژوهنده'],
+                prompt: `به عنوان داور و استاد راهنمای برنامه «معلم پژوهنده»، یک چارچوب کامل و علمی برای انجام اقدام‌پژوهی با مشخصات زیر تدوین کن:
+- مسئله آموزشی: {{مسئله آموزشی}}
+- پایه و درس: {{پایه و درس}}
+- ویژگی محیط مدرسه: {{محیط مدرسه}}
+
+ساختار خروجی باید دقیقاً منطبق بر مراحل استاندارد اقدام‌پژوهی باشد:
+۱. پیشنهاد ۳ عنوان علمی و جذاب برای پژوهش.
+۲. توصیف وضع موجود و بیان دقیق مسئله.
+۳. ابزارهای گردآوری شواهد ۱ (چگونه وجود مسئله را مستند کنیم؟).
+۴. تجزیه و تحلیل داده‌ها و کشف علل احتمالی.
+۵. ارائه ۳ راهکار جدید، خلاقانه و اجرایی (طراحی مداخله).
+۶. روش گردآوری شواهد ۲ و معیارهای اعتبارسنجی (ارزیابی اثربخشی راهکارها).`,
+                tip: 'این چارچوب نقشه راه پژوهش شماست؛ برای بخش شواهد، حتماً مشاهدات واقعی، نمونه‌کارها و آمار کلاس خودتان را جایگزین کنید.'
+            },
+            {
+                id: 'p20',
+                category: 'research',
+                grade: 'متوسطه اول',
+                title: 'تحلیل خطاهای رایج و بدفهمی‌های علمی (Misconceptions)',
+                description: 'شناسایی پیشاپیش اشتباهات پرتکرار دانش‌آموزان در یک مبحث و طراحی راهکار رفع آن‌ها.',
+                tags: ['بدفهمی علمی', 'تحلیل خطا', 'بهبود تدریس'],
+                prompt: `به عنوان پژوهشگر آموزش تخصصی درس «{{نام درس}}»، برای مبحث «{{موضوع درس}}» در پایه «{{پایه تحصیلی}}»:
+
+۱. ۵ خطای رایج و بدفهمی علمی (Misconception) که دانش‌آموزان معمولاً در این مبحث دچار آن می‌شوند را فهرست کن.
+۲. برای هر بدفهمی توضیح بده ریشه ذهنی آن چیست (چرا دانش‌آموز چنین فکری می‌کند؟).
+۳. برای هر مورد، یک سوال تشخیصی سریع (برای کشف بدفهمی در کلاس) و یک راهکار آموزشی ملموس برای اصلاح و جایگزینی مفهوم صحیح ارائه بده.`,
+                tip: 'مطالعه این تحلیل پیش از ورود به کلاس باعث می‌شود دقیقاً روی نقاطی تمرکز کنید که بیشترین اشتباهات امتحانی از آن‌ها ناشی می‌شود.'
+            },
+            {
+                id: 'p21',
+                category: 'research',
+                grade: 'همه مقاطع',
+                title: 'تهیه پرسشنامه و چک‌لیست ارزیابی اثربخشی روش تدریس',
+                description: 'ساخت ابزار سنجش استاندارد (طیف لیکرت و چک‌لیست مشاهده) برای جمع‌آوری داده‌های پژوهش کلاسی.',
+                tags: ['پرسشنامه', 'چک‌لیست مشاهده', 'ارزیابی تدریس'],
+                prompt: `به عنوان متخصص روش تحقیق در علوم تربیتی، برای ارزیابی اثربخشی «{{روش تدریس مورد بررسی}}» در پایه «{{پایه تحصیلی}}» با هدف «{{هدف پژوهش}}»، دو ابزار گردآوری داده استاندارد طراحی کن:
+
+ابزار اول — پرسشنامه نظرخواهی از دانش‌آموزان:
+شامل ۸ گویه شفاف، ساده و متناسب با سن دانش‌آموزان با طیف لیکرت (خیلی موافقم تا خیلی مخالفم) + ۲ سوال باز برای دریافت پیشنهادها.
+
+ابزار دوم — چک‌لیست مشاهده رفتار کلاسی توسط معلم:
+شامل ۶ شاخص عینی و قابل مشاهده (مانند میزان مشارکت، پرسشگری، همکاری گروهی و تمرکز) در قالب جدول با ستون‌های (زیاد / متوسط / کم / توضیحات).`,
+                tip: 'برای پایه‌های ابتدایی، می‌توانید گزینه‌های طیف لیکرت را با شکلک‌های گرافیکی (عالی، خوب، متوسط) جایگزین کنید.'
+            }
+        ];
+
+        /* =====================================================================
+           مدیریت وضعیت برنامه (State Management) و LocalStorage
+           ===================================================================== */
+        let state = {
+            prompts: [],
+            favorites: JSON.parse(localStorage.getItem('pym_favorites') || '[]'),
+            customPrompts: JSON.parse(localStorage.getItem('pym_custom_prompts') || '[]'),
+            copyCount: parseInt(localStorage.getItem('pym_copy_count') || '0', 10),
+            selectedCategory: 'all',
+            selectedGrade: 'همه مقاطع',
+            searchQuery: '',
+            onlyFavorites: false,
+            activeStudioPrompt: null,
+            studioVariables: {}
+        };
+
+        /* =====================================================================
+           توابع کمکی: تم، Toast، کپی کلیپ‌بورد و دانلود
+           ===================================================================== */
+        function initTheme() {
+            const savedTheme = localStorage.getItem('pym_theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('pym_theme', isDark ? 'dark' : 'light');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'success'
+                ? 'bg-emerald-600 text-white'
+                : type === 'info'
+                ? 'bg-indigo-600 text-white'
+                : 'bg-rose-600 text-white';
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold ${bgClass} animate-modal`;
+            toast.innerHTML = `
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 2800);
+        }
+
+        function copyTextToClipboard(text, successMsg = 'پرامپت با موفقیت در حافظه کپی شد!') {
+            // استفاده از execCommand برای سازگاری کامل در iFrame و مرورگرها
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                incrementCopyCount();
+                showToast(successMsg, 'success');
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        incrementCopyCount();
+                        showToast(successMsg, 'success');
+                    });
+                }
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function incrementCopyCount() {
+            state.copyCount += 1;
+            localStorage.setItem('pym_copy_count', state.copyCount.toString());
+            updateStats();
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* =====================================================================
+           رندر کردن فیلترها، آمار و کارت‌های پرامپت
+           ===================================================================== */
+        function syncPromptsList() {
+            state.prompts = [...state.customPrompts, ...DEFAULT_PROMPTS];
+        }
+
+        function updateStats() {
+            document.getElementById('statTotal').textContent = state.prompts.length;
+            document.getElementById('statFavs').textContent = state.favorites.length;
+            document.getElementById('statCopies').textContent = state.copyCount;
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const count = cat.id === 'all'
+                    ? state.prompts.length
+                    : state.prompts.filter(p => p.category === cat.id).length;
+                const isActive = state.selectedCategory === cat.id;
+
+                return `
+                    <button onclick="selectCategory('${cat.id}')"
+                            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition border ${
+                                isActive
+                                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/25'
+                                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500'
+                            }">
+                        <span>${cat.icon}</span>
+                        <span>${cat.name}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] ${
+                            isActive ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderGradeFilters() {
+            const container = document.getElementById('gradeFilters');
+            container.innerHTML = GRADES.map(grade => {
+                const isActive = state.selectedGrade === grade;
+                return `
+                    <button onclick="selectGrade('${grade}')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+                                isActive
+                                    ? 'bg-teal-600 text-white shadow-sm'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                            }">
+                        ${grade}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function getFilteredPrompts() {
+            const q = state.searchQuery.trim().toLowerCase();
+            return state.prompts.filter(p => {
+                const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+                const matchGrade = state.selectedGrade === 'همه مقاطع' || p.grade === 'همه مقاطع' || p.grade === state.selectedGrade;
+                const matchFav = !state.onlyFavorites || state.favorites.includes(p.id);
+                const matchSearch = !q ||
+                    p.title.toLowerCase().includes(q) ||
+                    p.description.toLowerCase().includes(q) ||
+                    p.prompt.toLowerCase().includes(q) ||
+                    (p.tags && p.tags.some(t => t.toLowerCase().includes(q)));
+
+                return matchCat && matchGrade && matchFav && matchSearch;
+            });
+        }
+
+        function getCategoryName(catId) {
+            const found = CATEGORIES.find(c => c.id === catId);
+            return found ? `${found.icon} ${found.name}` : catId;
+        }
+
+        function renderPromptsGrid() {
+            const grid = document.getElementById('promptsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+            const filtered = getFilteredPrompts();
+
+            resultsCount.textContent = `نمایش ${filtered.length} مورد از ${state.prompts.length} پرامپت`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const isFav = state.favorites.includes(p.id);
+                const isCustom = p.isCustom === true;
+                const varsCount = extractVariables(p.prompt).length;
+
+                return `
+                    <article class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-300">
+                        <div>
+                            <!-- ردیف بالای کارت: دسته‌بندی و دکمه‌های علاقه‌مندی/حذف -->
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                                        ${getCategoryName(p.category)}
+                                    </span>
+                                    <span class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300">
+                                        ${p.grade}
+                                    </span>
+                                    ${isCustom ? `<span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300">شخصی</span>` : ''}
+                                </div>
+
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${isCustom ? `
+                                        <button onclick="deleteCustomPrompt('${p.id}')" title="حذف پرامپت شخصی" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    ` : ''}
+                                    <button onclick="toggleFavorite('${p.id}')" title="${isFav ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}"
+                                            class="p-1.5 rounded-lg transition ${isFav ? 'text-rose-500 bg-rose-50 dark:bg-rose-950/40' : 'text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                                        <svg class="w-5 h-5" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- عنوان و توضیح -->
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-slate-100 mb-2 leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                                ${escapeHtml(p.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
+                                ${escapeHtml(p.description)}
+                            </p>
+
+                            <!-- برچسب‌ها و تعداد متغیرها -->
+                            <div class="flex flex-wrap items-center gap-1.5 mb-5">
+                                ${(p.tags || []).map(tag => `
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${escapeHtml(tag)}</span>
+                                `).join('')}
+                                ${varsCount > 0 ? `
+                                    <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 mr-auto">
+                                        ${varsCount} فیلد قابل تنظیم
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- دکمه‌های اکشن پایین کارت -->
+                        <div class="flex items-center gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <button onclick="openStudioModal('${p.id}')"
+                                    class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-l from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 shadow-sm transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                                شخصی‌سازی و استفاده
+                            </button>
+
+                            <button onclick="quickCopyPrompt('${p.id}')" title="کپی سریع متن خام"
+                                    class="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                کپی سریع
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           اکشن‌های فیلتر، جستجو و علاقه‌مندی
+           ===================================================================== */
+        function selectCategory(catId) {
+            state.selectedCategory = catId;
+            renderCategoryFilters();
+            renderPromptsGrid();
+        }
+
+        function selectGrade(grade) {
+            state.selectedGrade = grade;
+            renderGradeFilters();
+            renderPromptsGrid();
+        }
+
+        function toggleFavFilter() {
+            state.onlyFavorites = !state.onlyFavorites;
+            const btn = document.getElementById('favOnlyBtn');
+            if (state.onlyFavorites) {
+                btn.classList.add('bg-amber-50', 'dark:bg-amber-950/50', 'border-amber-400', 'text-amber-700', 'dark:text-amber-300');
+            } else {
+                btn.classList.remove('bg-amber-50', 'dark:bg-amber-950/50', 'border-amber-400', 'text-amber-700', 'dark:text-amber-300');
+            }
+            renderPromptsGrid();
+        }
+
+        function toggleFavorite(promptId) {
+            const idx = state.favorites.indexOf(promptId);
+            if (idx > -1) {
+                state.favorites.splice(idx, 1);
+                showToast('از لیست علاقه‌مندی‌ها حذف شد.', 'info');
+            } else {
+                state.favorites.push(promptId);
+                showToast('به علاقه‌مندی‌های شما اضافه شد!', 'success');
+            }
+            localStorage.setItem('pym_favorites', JSON.stringify(state.favorites));
+            updateStats();
+            renderPromptsGrid();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            input.value = '';
+            state.searchQuery = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderPromptsGrid();
+        }
+
+        function resetAllFilters() {
+            state.selectedCategory = 'all';
+            state.selectedGrade = 'همه مقاطع';
+            state.onlyFavorites = false;
+            document.getElementById('favOnlyBtn').classList.remove('bg-amber-50', 'dark:bg-amber-950/50', 'border-amber-400', 'text-amber-700', 'dark:text-amber-300');
+            clearSearch();
+            renderCategoryFilters();
+            renderGradeFilters();
+            renderPromptsGrid();
+        }
+
+        function quickCopyPrompt(promptId) {
+            const p = state.prompts.find(item => item.id === promptId);
+            if (p) copyTextToClipboard(p.prompt, 'متن پرامپت کپی شد! می‌توانید متغیرها را جایگزین کنید.');
+        }
+
+        /* =====================================================================
+           کارگاه شخصی‌سازی پرامپت (Prompt Studio Modal)
+           ===================================================================== */
+        function extractVariables(text) {
+            const regex = /\{\{([^}]+)\}\}/g;
+            const vars = [];
+            let match;
+            while ((match = regex.exec(text)) !== null) {
+                const v = match[1].trim();
+                if (!vars.includes(v)) vars.push(v);
+            }
+            return vars;
+        }
+
+        function openStudioModal(promptId) {
+            const p = state.prompts.find(item => item.id === promptId);
+            if (!p) return;
+
+            state.activeStudioPrompt = p;
+            state.studioVariables = {};
+
+            document.getElementById('studioCategory').textContent = getCategoryName(p.category);
+            document.getElementById('studioGrade').textContent = p.grade;
+            document.getElementById('studioTitle').textContent = p.title;
+            document.getElementById('studioTip').textContent = p.tip || 'پس از دریافت پاسخ از هوش مصنوعی، می‌توانید با پیام‌های بعدی خروجی را دقیق‌تر و شخصی‌تر کنید.';
+
+            const vars = extractVariables(p.prompt);
+            const grid = document.getElementById('studioVariablesGrid');
+            const inputsSection = document.getElementById('studioInputsSection');
+
+            if (vars.length === 0) {
+                inputsSection.classList.add('hidden');
+            } else {
+                inputsSection.classList.remove('hidden');
+                grid.innerHTML = vars.map((v, idx) => `
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">${escapeHtml(v)}:</label>
+                        <input type="text" data-var="${escapeHtml(v)}" oninput="handleStudioInput(this)"
+                               placeholder="مقدار «${escapeHtml(v)}» را وارد کنید..."
+                               class="studio-var-input w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                    </div>
+                `).join('');
+            }
+
+            updateStudioPreview();
+            openModal('studioModal');
+        }
+
+        function handleStudioInput(inputEl) {
+            const varName = inputEl.getAttribute('data-var');
+            state.studioVariables[varName] = inputEl.value;
+            updateStudioPreview();
+        }
+
+        function clearStudioInputs() {
+            state.studioVariables = {};
+            document.querySelectorAll('.studio-var-input').forEach(el => el.value = '');
+            updateStudioPreview();
+        }
+
+        function buildFinalPromptText() {
+            if (!state.activeStudioPrompt) return '';
+            let text = state.activeStudioPrompt.prompt;
+            Object.keys(state.studioVariables).forEach(v => {
+                const val = state.studioVariables[v].trim();
+                if (val) {
+                    const escapedVar = v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    text = text.replace(new RegExp(`\\{\\{\\s*${escapedVar}\\s*\\}\\}`, 'g'), val);
+                }
+            });
+            return text;
+        }
+
+        function updateStudioPreview() {
+            if (!state.activeStudioPrompt) return;
+            const raw = escapeHtml(state.activeStudioPrompt.prompt);
+            const rendered = raw.replace(/\{\{([^}]+)\}\}/g, (match, varName) => {
+                const cleanName = varName.trim();
+                const val = (state.studioVariables[cleanName] || '').trim();
+                if (val) {
+                    return `<span class="px-1.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-bold">${escapeHtml(val)}</span>`;
+                }
+                return `<span class="px-1.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 font-semibold">${match}</span>`;
+            });
+
+            document.getElementById('studioLivePreview').innerHTML = rendered;
+        }
+
+        function copyStudioPrompt() {
+            const finalText = buildFinalPromptText();
+            copyTextToClipboard(finalText, 'پرامپت شخصی‌سازی‌شده با موفقیت کپی شد!');
+        }
+
+        function downloadStudioPrompt() {
+            if (!state.activeStudioPrompt) return;
+            const finalText = buildFinalPromptText();
+            const blob = new Blob([finalText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${state.activeStudioPrompt.title.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('فایل متنی پرامپت دانلود شد!', 'info');
+        }
+
+        /* =====================================================================
+           افزودن و حذف پرامپت شخصی (Custom Prompt Modal)
+           ===================================================================== */
+        function openCustomModal() {
+            document.getElementById('customPromptForm').reset();
+            openModal('customModal');
+        }
+
+        function saveCustomPrompt(e) {
+            e.preventDefault();
+            const newPrompt = {
+                id: 'custom_' + Date.now(),
+                isCustom: true,
+                title: document.getElementById('cpTitle').value.trim(),
+                category: document.getElementById('cpCategory').value,
+                grade: document.getElementById('cpGrade').value,
+                description: document.getElementById('cpDesc').value.trim(),
+                prompt: document.getElementById('cpText').value.trim(),
+                tip: document.getElementById('cpTip').value.trim() || 'این پرامپت توسط شما به بانک پرامپت‌یار معلم اضافه شده است.',
+                tags: ['پرامپت شخصی', 'معلم']
+            };
+
+            state.customPrompts.unshift(newPrompt);
+            localStorage.setItem('pym_custom_prompts', JSON.stringify(state.customPrompts));
+            syncPromptsList();
+            updateStats();
+            renderCategoryFilters();
+            renderPromptsGrid();
+            closeModal('customModal');
+            showToast('پرامپت شخصی شما با موفقیت ذخیره شد!', 'success');
+        }
+
+        function deleteCustomPrompt(id) {
+            state.customPrompts = state.customPrompts.filter(p => p.id !== id);
+            state.favorites = state.favorites.filter(favId => favId !== id);
+            localStorage.setItem('pym_custom_prompts', JSON.stringify(state.customPrompts));
+            localStorage.setItem('pym_favorites', JSON.stringify(state.favorites));
+            syncPromptsList();
+            updateStats();
+            renderCategoryFilters();
+            renderPromptsGrid();
+            showToast('پرامپت شخصی حذف شد.', 'info');
+        }
+
+        /* =====================================================================
+           کنترل مودال‌ها (باز کردن، بستن با کلیک بیرون یا دکمه ESC)
+           ===================================================================== */
+        function openGuideModal() {
+            openModal('guideModal');
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // بستن مودال با کلیک روی پس‌زمینه تیره
+        ['studioModal', 'customModal', 'guideModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) closeModal(id);
+            });
+        });
+
+        // بستن مودال با کلید Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['studioModal', 'customModal', 'guideModal'].forEach(closeModal);
+            }
+        });
+
+        /* =====================================================================
+           راه‌اندازی اولیه برنامه
+           ===================================================================== */
+        window.onload = function () {
+            initTheme();
+            syncPromptsList();
+            updateStats();
+            renderCategoryFilters();
+            renderGradeFilters();
+            renderPromptsGrid();
+
+            // رویداد جستجوی زنده
+            const searchInput = document.getElementById('searchInput');
+            const clearBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                if (state.searchQuery.trim().length > 0) {
+                    clearBtn.classList.remove('hidden');
+                } else {
+                    clearBtn.classList.add('hidden');
+                }
+                renderPromptsGrid();
+            });
+        };
+    </script>
+</body>
+</html>
